@@ -94,7 +94,7 @@ with st.sidebar:
     
     st.markdown("---")
     st.subheader("⚙️ রিট্রিভাল প্যারামিটার")
-    top_k = st.slider("উদ্ধারকৃত খণ্ডের সংখ্যা (Top-K Chunks)", min_value=1, max_value=8, value=4, step=1)
+    top_k = st.slider("উদ্ধারকৃত খণ্ডের সংখ্যা (Top-K Chunks)", min_value=1, max_value=10, value=5, step=1)
     
     st.markdown("---")
     st.subheader("📚 উপন্যাসের তথ্য")

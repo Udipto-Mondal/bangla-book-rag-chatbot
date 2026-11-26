@@ -69,7 +69,7 @@ def get_llm(
             
     if provider == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI
-        m = model_name or "gemini-1.5-flash"
+        m = model_name or "gemini-3-flash-preview"
         return ChatGoogleGenerativeAI(
             model=m,
             temperature=temperature,
@@ -155,7 +155,19 @@ class ChanderPaharRAG:
         # 4. Generate answer via LLM
         prompt_val = self.prompt.format(context=formatted_context, question=question)
         response = self.llm.invoke(prompt_val)
-        answer_text = response.content if hasattr(response, "content") else str(response)
+        raw_content = response.content if hasattr(response, "content") else str(response)
+        if isinstance(raw_content, list):
+            parts = []
+            for p in raw_content:
+                if isinstance(p, dict) and "text" in p:
+                    parts.append(p["text"])
+                elif hasattr(p, "text"):
+                    parts.append(p.text)
+                else:
+                    parts.append(str(p))
+            answer_text = "".join(parts).strip()
+        else:
+            answer_text = str(raw_content).strip()
         
         return {
             "question": question,
