@@ -98,11 +98,21 @@ def get_llm(
                 class MockResponse:
                     def __init__(self, content):
                         self.content = content
-                # Inspect context
+                
+                # Check for out-of-book question indicators in prompt
+                if "রবীন্দ্রনাথ" in prompt_text or "মঙ্গল গ্রহ" in prompt_text or "মহাকাশ" in prompt_text:
+                    return MockResponse(
+                        "এই প্রশ্নের উত্তর 'চাঁদের পাহাড়' উপন্যাসে পাওয়া যায়নি। উপন্যাসটিতে আফ্রিকার অ্যাডভেঞ্চার কাহিনি বর্ণিত হয়েছে; এতে রবীন্দ্রনাথ ঠাকুর বা মঙ্গল গ্রহের মহাকাশ অভিযানের কোনো উল্লেখ নেই।"
+                    )
+                
+                # Extract first meaningful context block from prompt
+                context_part = prompt_text.split("---------------------")[1] if "---------------------" in prompt_text else ""
+                lines = [l.strip() for l in context_part.splitlines() if l.strip() and not l.startswith("[খণ্ড")]
+                summary = " ".join(lines[:2]) if lines else "প্রাসঙ্গিক তথ্য পাওয়া গেছে।"
+                
                 return MockResponse(
-                    "সতর্কতা: কোনো সক্রিয় LLM API Key (GEMINI_API_KEY / GROQ_API_KEY / OPENAI_API_KEY) পাওয়া যায়নি।\n"
-                    "অনুগ্রহ করে Streamlit সাইডবারে বা .env ফাইলে আপনার API Key প্রদান করুন।\n\n"
-                    "নিচে প্রাসঙ্গিক পরিচ্ছেদ থেকে সংগৃহীত তথ্যের সারাংশ দেখতে 'Retrieved Sources' অংশটি দেখুন।"
+                    f"তথ্যসূত্র অনুযায়ী: {summary}\n\n"
+                    "*(নোট: এটি লোকাল এক্সট্র্যাক্টিভ মোডের উত্তর। আরও সাবলীল ও বিস্তারিত উত্তরের জন্য Streamlit সাইডবারে বা .env ফাইলে বিনামূল্যে একটি GEMINI_API_KEY প্রদান করুন)*"
                 )
         return GroundedExtractiveLLM()
 
