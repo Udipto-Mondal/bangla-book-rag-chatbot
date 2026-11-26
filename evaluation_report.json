@@ -1,0 +1,212 @@
+[
+  {
+    "name": "Strategy A (Bengali Standard)",
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "total_chunks": 396,
+    "description": "Standard narrative granularity preserving complete Bengali sentences delimited by '।' with 600-char window.",
+    "metrics": {
+      "Hit_Rate@1": 0.1111,
+      "Hit_Rate@3": 0.2222,
+      "Hit_Rate@5": 0.5556,
+      "MRR": 0.2389
+    },
+    "details": [
+      {
+        "id": 1,
+        "question": "শঙ্করের শিক্ষাগত যোগ্যতা কী ছিল এবং সে কোন পরীক্ষায় পাস করে গ্রামে বসেছিল?",
+        "expected_chapter": "প্রথম পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 2,
+        "question": "শঙ্কর পূর্ব আফ্রিকার উগান্ডা রেলওয়েতে চাকরির জন্য কার কাছে চিঠি লিখেছিল?",
+        "expected_chapter": "প্রথম পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 3,
+        "question": "মোম্বাসা ছাড়িয়ে দূরবর্তী নির্জন স্টেশনে রাতে মানুষখেকো সিংহ কীভাবে আক্রমণ চালাত?",
+        "expected_chapter": "দ্বিতীয় পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 4,
+        "question": "শঙ্কর রেললাইনের ধারে মুমূর্ষু অবস্থায় কাকে উদ্ধার করে শুশ্রূষা দিয়ে বাঁচিয়েছিল?",
+        "expected_chapter": "চতুর্থ পরিচ্ছেদ",
+        "first_hit_rank": 2,
+        "hit_at_1": false,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "ত্রয়োদশ পরিচ্ছেদ"
+      },
+      {
+        "id": 5,
+        "question": "জিম কার্টার কে ছিলেন এবং তিনি কীভাবে মৃত্যুবরণ করেছিলেন?",
+        "expected_chapter": "পঞ্চম পরিচ্ছেদ",
+        "first_hit_rank": 1,
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "ষষ্ঠ পরিচ্ছেদ"
+      },
+      {
+        "id": 6,
+        "question": "আলভারেজ ও শঙ্কর কোন দুর্গম পর্বতমালার উদ্দেশ্যে হলুদ হীরার সন্ধানে যাত্রা করেছিল?",
+        "expected_chapter": "ষষ্ঠ পরিচ্ছেদ",
+        "first_hit_rank": 4,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 7,
+        "question": "পাহাড়ের গুহায় রাত্রিযাপনের সময় ডিয়েগো আলভারেজ কীভাবে মারা গিয়েছিলেন?",
+        "expected_chapter": "দশম পরিচ্ছেদ",
+        "first_hit_rank": 5,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 8,
+        "question": "শঙ্কর একা কীভাবে প্রাচীন আগ্নেয়গিরির গহ্বর ও গুহায় হলুদ হীরা আবিষ্কার করেছিল?",
+        "expected_chapter": "দ্বাদশ পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 9,
+        "question": "কালাহারি মরুভূমির ভয়ানক তৃষ্ণার হাত থেকে শঙ্কর কীভাবে শেষ পর্যন্ত রক্ষা পেয়েছিল?",
+        "expected_chapter": "চতুর্দশ পরিচ্ছেদ",
+        "first_hit_rank": 5,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      }
+    ]
+  },
+  {
+    "name": "Strategy B (Bengali Fine-Grained)",
+    "chunk_size": 300,
+    "chunk_overlap": 50,
+    "total_chunks": 844,
+    "description": "Fine-grained granularity for targeted sentence retrieval with 300-char window and 50-char overlap.",
+    "metrics": {
+      "Hit_Rate@1": 0.2222,
+      "Hit_Rate@3": 0.4444,
+      "Hit_Rate@5": 0.4444,
+      "MRR": 0.2963
+    },
+    "details": [
+      {
+        "id": 1,
+        "question": "শঙ্করের শিক্ষাগত যোগ্যতা কী ছিল এবং সে কোন পরীক্ষায় পাস করে গ্রামে বসেছিল?",
+        "expected_chapter": "প্রথম পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "অষ্টম পরিচ্ছেদ"
+      },
+      {
+        "id": 2,
+        "question": "শঙ্কর পূর্ব আফ্রিকার উগান্ডা রেলওয়েতে চাকরির জন্য কার কাছে চিঠি লিখেছিল?",
+        "expected_chapter": "প্রথম পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "অষ্টম পরিচ্ছেদ"
+      },
+      {
+        "id": 3,
+        "question": "মোম্বাসা ছাড়িয়ে দূরবর্তী নির্জন স্টেশনে রাতে মানুষখেকো সিংহ কীভাবে আক্রমণ চালাত?",
+        "expected_chapter": "দ্বিতীয় পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 4,
+        "question": "শঙ্কর রেললাইনের ধারে মুমূর্ষু অবস্থায় কাকে উদ্ধার করে শুশ্রূষা দিয়ে বাঁচিয়েছিল?",
+        "expected_chapter": "চতুর্থ পরিচ্ছেদ",
+        "first_hit_rank": 1,
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 5,
+        "question": "জিম কার্টার কে ছিলেন এবং তিনি কীভাবে মৃত্যুবরণ করেছিলেন?",
+        "expected_chapter": "পঞ্চম পরিচ্ছেদ",
+        "first_hit_rank": 1,
+        "hit_at_1": true,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "চতুর্থ পরিচ্ছেদ"
+      },
+      {
+        "id": 6,
+        "question": "আলভারেজ ও শঙ্কর কোন দুর্গম পর্বতমালার উদ্দেশ্যে হলুদ হীরার সন্ধানে যাত্রা করেছিল?",
+        "expected_chapter": "ষষ্ঠ পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 7,
+        "question": "পাহাড়ের গুহায় রাত্রিযাপনের সময় ডিয়েগো আলভারেজ কীভাবে মারা গিয়েছিলেন?",
+        "expected_chapter": "দশম পরিচ্ছেদ",
+        "first_hit_rank": 3,
+        "hit_at_1": false,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 8,
+        "question": "শঙ্কর একা কীভাবে প্রাচীন আগ্নেয়গিরির গহ্বর ও গুহায় হলুদ হীরা আবিষ্কার করেছিল?",
+        "expected_chapter": "দ্বাদশ পরিচ্ছেদ",
+        "first_hit_rank": 3,
+        "hit_at_1": false,
+        "hit_at_3": true,
+        "hit_at_5": true,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      },
+      {
+        "id": 9,
+        "question": "কালাহারি মরুভূমির ভয়ানক তৃষ্ণার হাত থেকে শঙ্কর কীভাবে শেষ পর্যন্ত রক্ষা পেয়েছিল?",
+        "expected_chapter": "চতুর্দশ পরিচ্ছেদ",
+        "first_hit_rank": null,
+        "hit_at_1": false,
+        "hit_at_3": false,
+        "hit_at_5": false,
+        "top_retrieved_chapter": "সপ্তম পরিচ্ছেদ"
+      }
+    ]
+  }
+]

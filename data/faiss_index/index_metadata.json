@@ -1,0 +1,11 @@
+{
+  "book_title": "চাঁদের পাহাড়",
+  "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+  "total_chapters": 15,
+  "total_chunks": 396,
+  "strategy": "bengali_standard",
+  "chunk_size": 600,
+  "chunk_overlap": 100,
+  "embedding_model": "C:\\Users\\Udipto\\.cache\\models\\paraphrase-multilingual-MiniLM-L12-v2",
+  "indexing_time_seconds": 46.98
+}
