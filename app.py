@@ -183,7 +183,7 @@ with st.sidebar:
         help="খালি রাখলে .env ফাইল থেকে স্বয়ংক্রিয়ভাবে লোড হবে।"
     )
     
-    top_k = st.slider("Top-K Chunks", min_value=1, max_value=8, value=4, step=1)
+    top_k = st.slider("Top-K Chunks", min_value=1, max_value=10, value=5, step=1)
     
     st.divider()
     if st.button("চ্যাট হিস্ট্রি মুছুন", use_container_width=True):
