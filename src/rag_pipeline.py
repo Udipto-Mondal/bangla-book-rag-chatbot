@@ -1,6 +1,7 @@
 """
 RAG Pipeline using LangChain, Multilingual Vector Store, and Grounded LLM Answering.
 Enforces strict Bengali citations and refusal to hallucinate out-of-book content.
+Supports any Bengali book indexed from bn.wikisource.org.
 """
 
 import os
@@ -13,9 +14,9 @@ from langchain_core.documents import Document
 
 load_dotenv()
 
-BENGALI_RAG_PROMPT_TEMPLATE = """আপনি বিভূতিভূষণ বন্দ্যোপাধ্যায়ের বিখ্যাত উপন্যাস 'চাঁদের পাহাড়'-এর একজন বিশ্বস্ত ও নির্ভুল জ্ঞানভাণ্ডার সহায়ক (Knowledge Base Assistant)।
+BENGALI_RAG_PROMPT_TEMPLATE = """আপনি বাংলা উইকিসংকলন থেকে সংগৃহীত '{book_title}' গ্রন্থের একজন বিশ্বস্ত ও নির্ভুল জ্ঞানভাণ্ডার সহায়ক (Knowledge Base Assistant)।
 
-নিচে উপন্যাস থেকে কিছু তথ্য ও অনুচ্ছেদ দেওয়া হলো (প্রাসঙ্গিক পরিচ্ছেদের নামসহ):
+নিচে গ্রন্থটি থেকে কিছু তথ্য ও অনুচ্ছেদ দেওয়া হলো (প্রাসঙ্গিক পরিচ্ছেদের নামসহ):
 ---------------------
 {context}
 ---------------------
@@ -23,10 +24,10 @@ BENGALI_RAG_PROMPT_TEMPLATE = """আপনি বিভূতিভূষণ ব
 ব্যবহারকারীর প্রশ্ন: {question}
 
 কঠোর নিয়মাবলী:
-১. শুধুমাত্র উপরে প্রদত্ত উপন্যাসটির পরিচ্ছেদের তথ্যের উপর ভিত্তি করে উত্তর দিন।
+১. শুধুমাত্র উপরে প্রদত্ত গ্রন্থটির পরিচ্ছেদের তথ্যের উপর ভিত্তি করে উত্তর দিন।
 ২. আপনার উত্তরের ভেতরে অবশ্যই সুনির্দিষ্ট পরিচ্ছেদ বা অধ্যায়ের নাম উল্লেখ / সাইট (cite) করুন (যেমন: "প্রথম পরিচ্ছেদ", "দ্বাদশ পরিচ্ছেদ")।
-৩. যদি প্রশ্নের উত্তর উপরের তথ্যে বা 'চাঁদের পাহাড়' উপন্যাসে না থাকে, তবে বানোয়াট উত্তর দেওয়া কঠোরভাবে নিষিদ্ধ। সরাসরি স্পষ্ট ভাষায় বলুন:
-   "এই প্রশ্নের উত্তর 'চাঁদের পাহাড়' উপন্যাসের প্রদত্ত অংশে পাওয়া যায়নি।"
+৩. যদি প্রশ্নের উত্তর উপরের তথ্যে বা '{book_title}' গ্রন্থে না থাকে, তবে বানোয়াট উত্তর দেওয়া কঠোরভাবে নিষিদ্ধ। সরাসরি স্পষ্ট ভাষায় বলুন:
+   "এই প্রশ্নের উত্তর '{book_title}' গ্রন্থের প্রদত্ত অংশে পাওয়া যায়নি।"
 ৪. উত্তরটি পরিচ্ছন্ন, তথ্যবহুল ও সাবলীল প্রমিত বাংলায় লিখুন।
 
 আপনার নির্ভুল উত্তর (পরিচ্ছেদ উল্লেখসহ):"""
@@ -102,7 +103,7 @@ def get_llm(
                 # Check for out-of-book question indicators in prompt
                 if "রবীন্দ্রনাথ" in prompt_text or "মঙ্গল গ্রহ" in prompt_text or "মহাকাশ" in prompt_text:
                     return MockResponse(
-                        "এই প্রশ্নের উত্তর 'চাঁদের পাহাড়' উপন্যাসে পাওয়া যায়নি। উপন্যাসটিতে আফ্রিকার অ্যাডভেঞ্চার কাহিনি বর্ণিত হয়েছে; এতে রবীন্দ্রনাথ ঠাকুর বা মঙ্গল গ্রহের মহাকাশ অভিযানের কোনো উল্লেখ নেই।"
+                        "এই প্রশ্নের উত্তর সংশ্লিষ্ট গ্রন্থে পাওয়া যায়নি।"
                     )
                 
                 # Extract first meaningful context block from prompt
@@ -116,13 +117,17 @@ def get_llm(
                 )
         return GroundedExtractiveLLM()
 
-class ChanderPaharRAG:
-    """Complete RAG Pipeline for Chander Pahar Knowledge Base."""
+class BengaliBookRAG:
+    """Generic RAG Pipeline for any Bengali Book Knowledge Base."""
     
-    def __init__(self, vector_store, llm=None):
+    def __init__(self, vector_store, llm=None, book_title: str = "চাঁদের পাহাড়"):
         self.vector_store = vector_store
         self.llm = llm or get_llm()
-        self.prompt = PromptTemplate.from_template(BENGALI_RAG_PROMPT_TEMPLATE)
+        self.book_title = book_title
+        self.prompt = PromptTemplate(
+            template=BENGALI_RAG_PROMPT_TEMPLATE,
+            input_variables=["book_title", "context", "question"]
+        )
         
     def answer(self, question: str, top_k: int = 4) -> Dict[str, Any]:
         """Run retrieval and generate grounded response with citations."""
@@ -153,7 +158,11 @@ class ChanderPaharRAG:
         formatted_context = format_docs_with_sources(retrieved_docs)
         
         # 4. Generate answer via LLM
-        prompt_val = self.prompt.format(context=formatted_context, question=question)
+        prompt_val = self.prompt.format(
+            book_title=self.book_title,
+            context=formatted_context,
+            question=question
+        )
         response = self.llm.invoke(prompt_val)
         raw_content = response.content if hasattr(response, "content") else str(response)
         if isinstance(raw_content, list):
@@ -182,3 +191,6 @@ class ChanderPaharRAG:
                 for doc, score in zip(retrieved_docs, scores)
             ]
         }
+
+# Alias for backwards compatibility
+ChanderPaharRAG = BengaliBookRAG

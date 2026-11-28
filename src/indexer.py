@@ -1,12 +1,13 @@
 """
-Full Book Indexing Pipeline for Chander Pahar into FAISS Vector Store.
+Book Indexing Pipeline: Text Chunking and Vectorization into FAISS Vector Store.
+Supports indexing any Bengali book from scraped chapters JSON.
 """
 
 import os
 import sys
 import json
 import time
-from typing import Optional
+from typing import List, Dict, Any, Optional, Callable
 
 # Ensure project root is in sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -18,6 +19,58 @@ from src.vector_store import (
     ALT_EMBEDDING_MODEL
 )
 
+def index_book_from_chapters(
+    chapters: List[Dict[str, Any]],
+    index_output_dir: str,
+    chunk_size: int = 600,
+    chunk_overlap: int = 100,
+    strategy: str = "bengali_standard",
+    embedding_model_name: str = DEFAULT_EMBEDDING_MODEL,
+    progress_callback: Optional[Callable[[str, float], None]] = None
+):
+    """
+    Chunks a list of chapters and builds a FAISS vector store saved in index_output_dir.
+    """
+    if progress_callback:
+        progress_callback("বাংলা দাঁড়ি-সচেতন টেক্সট চাঙ্কিং চলছে...", 0.7)
+        
+    documents = chunk_chapters(
+        chapters,
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        strategy=strategy
+    )
+    
+    if progress_callback:
+        progress_callback(f"{len(documents)}টি টেক্সট খণ্ডের ভেক্টর এম্বেডিং তৈরি হচ্ছে...", 0.85)
+        
+    vector_store = build_faiss_vector_store(
+        documents=documents,
+        embedding_model_name=embedding_model_name,
+        index_path=index_output_dir
+    )
+    
+    book_title = chapters[0].get("book_title", "অজানা বই") if chapters else "অজানা বই"
+    
+    # Save metadata summary
+    summary_path = os.path.join(index_output_dir, "index_metadata.json")
+    with open(summary_path, "w", encoding="utf-8") as f:
+        json.dump({
+            "book_title": book_title,
+            "total_chapters": len(chapters),
+            "total_chunks": len(documents),
+            "strategy": strategy,
+            "chunk_size": chunk_size,
+            "chunk_overlap": chunk_overlap,
+            "embedding_model": embedding_model_name,
+            "created_at": time.time()
+        }, f, ensure_ascii=False, indent=2)
+        
+    if progress_callback:
+        progress_callback("ভেক্টর ডাটাবেস ইনডেক্সিং সম্পূর্ণ!", 1.0)
+        
+    return vector_store, documents
+
 def index_book(
     json_path: str = "data/chander_pahar_full.json",
     index_output_dir: str = "data/faiss_index",
@@ -26,7 +79,7 @@ def index_book(
     strategy: str = "bengali_standard",
     embedding_model_name: str = DEFAULT_EMBEDDING_MODEL
 ):
-    """Load scraped chapters, chunk them, and index into FAISS."""
+    """Load scraped chapters from file and index into FAISS."""
     if not os.path.exists(json_path):
         raise FileNotFoundError(f"Book JSON not found at {json_path}. Run crawler first.")
         
@@ -35,52 +88,15 @@ def index_book(
         chapters = json.load(f)
         
     print(f"Total chapters loaded: {len(chapters)}")
-    print(f"Chunking with strategy='{strategy}', size={chunk_size}, overlap={chunk_overlap}...")
-    t0 = time.time()
-    documents = chunk_chapters(
-        chapters,
+    vector_store, docs = index_book_from_chapters(
+        chapters=chapters,
+        index_output_dir=index_output_dir,
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
-        strategy=strategy
+        strategy=strategy,
+        embedding_model_name=embedding_model_name
     )
-    chunk_time = time.time() - t0
-    print(f"Created {len(documents)} document chunks in {chunk_time:.2f}s.")
-    
-    # Sample chunk preview
-    if documents:
-        sample = documents[0]
-        print(f"\n--- Sample Chunk (ID: {sample.metadata['chunk_id']}) ---")
-        print(f"Chapter: {sample.metadata['chapter_name']}")
-        print(f"Length: {len(sample.page_content)} characters")
-        print(f"Content:\n{sample.page_content[:200]}...\n")
-        
-    print(f"Building FAISS vector index using embedding model: '{embedding_model_name}'...")
-    t1 = time.time()
-    vector_store = build_faiss_vector_store(
-        documents=documents,
-        embedding_model_name=embedding_model_name,
-        index_path=index_output_dir
-    )
-    embed_time = time.time() - t1
-    print(f"FAISS indexing completed in {embed_time:.2f}s!")
-    print(f"Total indexed vectors: {len(documents)}")
-    print(f"Saved at: {index_output_dir}")
-    
-    # Save metadata summary
-    summary_path = os.path.join(index_output_dir, "index_metadata.json")
-    with open(summary_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "book_title": "চাঁদের পাহাড়",
-            "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
-            "total_chapters": len(chapters),
-            "total_chunks": len(documents),
-            "strategy": strategy,
-            "chunk_size": chunk_size,
-            "chunk_overlap": chunk_overlap,
-            "embedding_model": embedding_model_name,
-            "indexing_time_seconds": round(embed_time, 2)
-        }, f, ensure_ascii=False, indent=2)
-        
+    print(f"FAISS indexing completed with {len(docs)} chunks at {index_output_dir}")
     return vector_store
 
 if __name__ == "__main__":

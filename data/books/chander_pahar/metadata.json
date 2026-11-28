@@ -1,0 +1,9 @@
+{
+  "slug": "chander_pahar",
+  "book_title": "চাঁদের পাহাড়",
+  "author": "বিভূতিভূষণ বন্দ্যোপাধ্যায়",
+  "source_url": "https://bn.wikisource.org/wiki/চাঁদের_পাহাড়",
+  "index_path": "data/faiss_index",
+  "chapters_path": "data/chander_pahar_full.json",
+  "is_assignment_default": true
+}
