@@ -254,7 +254,13 @@ with tab_chat:
         with st.chat_message("assistant"):
             with st.spinner("অনুসন্ধান ও উত্তর তৈরি হচ্ছে..."):
                 try:
-                    from src.rag_pipeline import BengaliBookRAG, get_llm
+                    import importlib
+                    import src.rag_pipeline
+                    importlib.reload(src.rag_pipeline)
+                    try:
+                        from src.rag_pipeline import BengaliBookRAG as RAGEngine, get_llm
+                    except ImportError:
+                        from src.rag_pipeline import ChanderPaharRAG as RAGEngine, get_llm
                     
                     index_dir = active_book["index_path"]
                     if not os.path.exists(index_dir):
@@ -268,7 +274,7 @@ with tab_chat:
                         api_key=api_key_input if api_key_input.strip() else None
                     )
                     
-                    rag = BengaliBookRAG(
+                    rag = RAGEngine(
                         vector_store=vector_store,
                         llm=llm,
                         book_title=active_book["book_title"]
