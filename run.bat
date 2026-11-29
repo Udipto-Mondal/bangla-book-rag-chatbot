@@ -1,7 +1,6 @@
 @echo off
 echo ============================================================
-echo   Chander Pahar Knowledge Base Chatbot - Starting Streamlit
+echo   Bangla Book RAG Chatbot - Starting Streamlit...
 echo ============================================================
-call .venv\Scripts\activate.bat
-streamlit run app.py
+"%~dp0.venv\Scripts\python.exe" -m streamlit run app.py
 pause
